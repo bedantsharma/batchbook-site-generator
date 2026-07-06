@@ -1,7 +1,7 @@
 const { COLOR_PRESETS, DEFAULT_PRESET } = require("./colorPresets.js");
 
 function escapeHtml(value) {
-  return String(value)
+  return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

@@ -5,6 +5,6 @@
   "description": "Tier 2 wildcard-subdomain site generator for BatchBook institutes without their own website (Task F.8).",
   "type": "commonjs",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   }
 }

@@ -57,3 +57,21 @@ test("renderNotFoundPage returns a plain not-set-up page", () => {
   const html = renderNotFoundPage();
   assert.ok(html.toLowerCase().includes("not"));
 });
+
+test("renderInstitutePage renders nullable fields as empty strings, not the literal 'null'", () => {
+  const html = renderInstitutePage({
+    name: "Bedant Classes",
+    city: "Gurugram",
+    address: null,
+    phone_public: null,
+    email_public: null,
+    description: "Chemistry tuition for Class 11-12",
+    course_fee_display: "Rs 3000/month",
+    color_scheme: "teal",
+  });
+
+  assert.ok(!html.includes("null"));
+  assert.ok(html.includes("<p>Address: </p>"));
+  assert.ok(html.includes("<p>Phone: </p>"));
+  assert.ok(html.includes("<p>Email: </p>"));
+});

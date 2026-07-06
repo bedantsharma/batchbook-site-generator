@@ -39,7 +39,16 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const institute = await apiResponse.json();
+  let institute;
+  try {
+    institute = await apiResponse.json();
+  } catch (err) {
+    res.statusCode = 404;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(renderNotFoundPage());
+    return;
+  }
+
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.end(renderInstitutePage(institute));
